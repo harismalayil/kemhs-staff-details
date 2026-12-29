@@ -103,10 +103,10 @@ async function load(){
 const keep=()=>{try{localStorage.staff=JSON.stringify({list,priv})}catch{alert('Browser storage is full')}};
 
 function home(){
- app.innerHTML=`<div class="bar"><div class="tabs">${['Teaching','Non-teaching','Alumni'].map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t}<small>${list.filter(p=>t=='Alumni'?p.status=='Left':p.status!='Left'&&p.category==t).length}</small></button>`).join('')}</div>
+ app.innerHTML=`<div class="bar"><div class="tabs">${['Teaching','Non-teaching','Former teachers'].map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t}<small>${list.filter(p=>t=='Former teachers'?p.status=='Left':p.status!='Left'&&p.category==t).length}</small></button>`).join('')}</div>
  <input id="q" placeholder="Search name, post or subject" value="${esc(q)}">
  ${admin?'<button class="main" id="add">Add staff</button><button id="out">Sign out</button>':''}</div><div class="grid" id="g"></div>`;
- const draw=()=>{const r=list.filter(p=>(tab=='Alumni'?p.status=='Left':p.status!='Left'&&p.category==tab)&&`${p.name} ${p.post} ${p.subject}`.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+ const draw=()=>{const r=list.filter(p=>(tab=='Former teachers'?p.status=='Left':p.status!='Left'&&p.category==tab)&&`${p.name} ${p.post} ${p.subject}`.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   $('#g').innerHTML=r.map(p=>`<button class="card" data-id="${esc(p.id)}">${pic(p)}<span class="info"><b>${esc(p.name)}</b><span>${esc([p.post,p.subject].filter(Boolean).join(', '))}</span></span></button>`).join('')||'<p class="empty">No staff to show here.</p>';
   document.querySelectorAll('.card').forEach(b=>b.onclick=()=>view(b.dataset.id))};
  draw();
@@ -121,7 +121,7 @@ function view(id){
  let rows='';for(let i=0;i<cells.length;i+=2)rows+=`<tr>${cells[i]}${cells[i+1]||'<th></th><td></td>'}</tr>`;
  app.innerHTML=`<div class="bar"><button id="back">Back</button><button class="main" id="pr">Print A4</button>${admin?'<button id="ed">Edit</button><button id="del">Delete</button>':''}</div>
  <article class="sheet"><div class="head"><img src="${$('#logo').src}" alt=""><h2>Khuthbuzzaman English Medium High School</h2>Chemmad, P.O. Tirurangadi, Malappuram 676306<h3>Staff profile</h3></div>
- <div class="top"><div><h2>${esc(p.name)}</h2><p>${esc(p.post)} ${esc(p.subject)}</p><p>${esc(p.category)} staff${p.status=='Left'?' (alumni)':''}</p></div>${pic(p)}</div>
+ <div class="top"><div><h2>${esc(p.name)}</h2><p>${esc(p.post)} ${esc(p.subject)}</p><p>${esc(p.category)} staff${p.status=='Left'?' (former)':''}</p></div>${pic(p)}</div>
  <h3>Details</h3><table>${rows}</table>
  ${T.filter(([k,,,s])=>(!s||admin)&&p[k]?.length).map(([k,t,c])=>`<h3>${t}</h3><table><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr>${p[k].map(r=>`<tr>${c.map((_,i)=>`<td>${esc(r[i])}</td>`).join('')}</tr>`).join('')}</table>`).join('')}
  ${admin?'<div class="sign"><span>Signature of staff</span><span>Principal</span></div>':''}</article>`;
